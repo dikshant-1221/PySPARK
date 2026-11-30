@@ -31,19 +31,19 @@ columns = ["Name", "Age", "City", "Salary"]
 
 df = spark.createDataFrame(data, columns)
 
-#AnnualSalary naam ka column create karo.
+#create AnnualSalary.
 df.withColumn("AnnualSalary", col("Salary") * 12).show()
-#Salary mein ₹5,000 bonus add karke NewSalary column banao.
+#create ₹5,000 bonus and add on new NewSalary column .
 df.withColumn("BONUS", col("Salary")+lit(5000)).show()
-#Sabhi employees mein Company = Baxy add karo.
+#convert company to baxy
 df.withColumn("Company",lit("Baxy")).show()
-#Age ko String mein convert karo.
+#convert age int to string
 df.withColumn("Age",col("Age").cast("string")).show()
-#Name ko EmployeeName rename karo.
+#rename employee name to name
 df.withColumnRenamed("Name","EmployeeName").show()
-#City column remove karo.
+#remove city column
 df.drop("city").show()
-#Annual Salary ko Annual_Income alias do.
+#alias on annualsarla
 df.withColumn("AnnualSalary", col("Salary") * 12).show()
-#Salary ko Double datatype mein convert karo.
+#convert string to double
 df.withColumn("Salary",col("Salary").cast("double")).show()
