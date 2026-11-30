@@ -1,0 +1,132 @@
+# Day 03 – PySpark Fundamentals
+
+Today I learned and practiced the basic fundamentals of PySpark, including creating a SparkSession, working with DataFrames, understanding schemas and data types, and performing basic DataFrame operations.
+
+## 1. SparkSession
+
+SparkSession is the entry point to interact with Apache Spark.
+
+It allows us to create DataFrames, read data, execute SQL queries, and work with Spark functionalities.
+
+```python
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder \
+    .appName("PySparkLearning") \
+    .getOrCreate()
+```
+
+## 2. DataFrame Creation
+
+A DataFrame is a distributed collection of data organized into named columns, similar to a table in SQL or a spreadsheet.
+
+We can create DataFrames using lists, tuples, dictionaries, CSV files, JSON files, and other data sources.
+
+```python
+data = [
+    (1, "Dikshant", 22),
+    (2, "Rahul", 23),
+    (3, "Aman", 21)
+]
+
+columns = ["id", "name", "age"]
+
+df = spark.createDataFrame(data, columns)
+
+df.show()
+```
+
+## 3. Schema & Data Types
+
+Schema defines the structure of a DataFrame, including column names and their data types.
+
+Common PySpark data types:
+
+- StringType – Text
+- IntegerType – Whole numbers
+- LongType – Large whole numbers
+- FloatType – Decimal numbers
+- DoubleType – Decimal numbers
+- BooleanType – True or False
+- DateType – Date
+- TimestampType – Date and time
+
+```python
+df.printSchema()
+```
+
+## 4. Basic DataFrame Operations
+
+I practiced some basic operations to explore and understand DataFrames.
+
+### show()
+
+Displays the data inside the DataFrame.
+
+```python
+df.show()
+```
+
+### printSchema()
+
+Displays column names and data types.
+
+```python
+df.printSchema()
+```
+
+### columns
+
+Returns the column names.
+
+```python
+df.columns
+```
+
+### describe()
+
+Provides basic statistical information about numerical columns.
+
+```python
+df.describe().show()
+```
+
+### select()
+
+Selects specific columns from a DataFrame.
+
+```python
+df.select("name", "age").show()
+```
+
+### head()
+
+Returns the first rows of the DataFrame.
+
+```python
+df.head(2)
+```
+
+### count()
+
+Returns the total number of rows.
+
+```python
+df.count()
+```
+
+---
+
+## What I Practiced Today
+
+- Creating a SparkSession
+- Creating a DataFrame using Python data
+- Understanding DataFrame schema
+- Exploring different data types
+- Using basic DataFrame operations
+
+## Learning Progress
+
+Day 03 completed ✅
+
+Continuing my PySpark learning journey with hands-on practice and daily notes.
